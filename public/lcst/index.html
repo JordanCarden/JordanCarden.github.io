@@ -2,33 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LCST: code and data</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: Arial, sans-serif; }
-  .wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-          gap: 18px; padding: 16px; box-sizing: border-box; text-align: center; }
-  button { font: 22px Arial, sans-serif; color: #fff; background: #461D7C; border: 0; padding: 18px 28px; cursor: pointer; }
-  .video { width: min(100%, 720px); aspect-ratio: 16 / 9; border: 0; display: none; }
-  p { margin: 0; font-size: 18px; }
-  a { color: #FDD023; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Arial, sans-serif; }
+  .start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  button { font: 24px Arial, sans-serif; color: #fff; background: #461D7C; border: 0; padding: 22px 30px;
+           width: min(86vw, 420px); }
+  /* the video covers the whole screen in portrait or landscape: 16:9 frame scaled to cover, centred, edges cropped */
+  #v { display: none; position: fixed; top: 50%; left: 50%; border: 0; background: #000;
+       width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
+       width: max(100vw, 177.78dvh); height: max(100dvh, 56.25vw);
+       transform: translate(-50%, -50%); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <!-- phones only allow sound after a tap, so the first tap starts the video with sound -->
-  <button id="go">Tap to open the code on GitHub</button>
-  <iframe id="v" class="video" title="Never Gonna Give You Up" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  <p><a href="https://github.com/JordanCarden/LCST">Skip to GitHub</a></p>
-</div>
+<!-- phones only allow sound after a tap, so the tap starts the video -->
+<div class="start" id="start"><button id="go">Tap to open the code on GitHub</button></div>
+<iframe id="v" title="Never Gonna Give You Up" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
 <script>
   var REPO = "https://github.com/JordanCarden/LCST";
   document.getElementById("go").addEventListener("click", function () {
     var v = document.getElementById("v");
-    v.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&controls=0&rel=0";
+    v.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&controls=0&rel=0&fs=0";
     v.style.display = "block";
-    this.hidden = true;
-    setTimeout(function () { location.replace(REPO); }, 6000);   // go to the repo after 6 s
+    document.getElementById("start").remove();
+    var root = document.documentElement;                    // true fullscreen where the browser allows it (Android)
+    var fs = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (fs) { try { fs.call(root); } catch (e) {} }
+    setTimeout(function () { location.replace(REPO); }, 6000);   // then go to the repo
   });
 </script>
 </body>
