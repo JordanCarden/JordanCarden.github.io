@@ -19,7 +19,6 @@
   <!-- phones only allow sound after a tap, so the first tap starts the video with sound -->
   <button id="go">Tap to open the code on GitHub</button>
   <iframe id="v" class="video" title="Never Gonna Give You Up" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  <p id="msg" hidden>Taking you to the code in <span id="n">6</span>&hellip;</p>
   <p><a href="https://github.com/JordanCarden/LCST">Skip to GitHub</a></p>
 </div>
 <script>
@@ -29,12 +28,7 @@
     v.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&controls=0&rel=0";
     v.style.display = "block";
     this.hidden = true;
-    document.getElementById("msg").hidden = false;
-    var n = 6, el = document.getElementById("n");
-    var t = setInterval(function () {
-      n -= 1; el.textContent = n;
-      if (n <= 0) { clearInterval(t); location.replace(REPO); }
-    }, 1000);
+    setTimeout(function () { location.replace(REPO); }, 6000);   // go to the repo after 6 s
   });
 </script>
 </body>
