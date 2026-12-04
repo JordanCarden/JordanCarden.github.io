@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCST: code and data</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: Arial, sans-serif; }
+  .wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 18px; padding: 16px; box-sizing: border-box; text-align: center; }
+  button { font: 22px Arial, sans-serif; color: #fff; background: #461D7C; border: 0; padding: 18px 28px; cursor: pointer; }
+  .video { width: min(100%, 720px); aspect-ratio: 16 / 9; border: 0; display: none; }
+  p { margin: 0; font-size: 18px; }
+  a { color: #FDD023; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- phones only allow sound after a tap, so the first tap starts the video with sound -->
+  <button id="go">Tap to open the code on GitHub</button>
+  <iframe id="v" class="video" title="Never Gonna Give You Up" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <p id="msg" hidden>Taking you to the code in <span id="n">6</span>&hellip;</p>
+  <p><a href="https://github.com/JordanCarden/LCST">Skip to GitHub</a></p>
+</div>
+<script>
+  var REPO = "https://github.com/JordanCarden/LCST";
+  document.getElementById("go").addEventListener("click", function () {
+    var v = document.getElementById("v");
+    v.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&controls=0&rel=0";
+    v.style.display = "block";
+    this.hidden = true;
+    document.getElementById("msg").hidden = false;
+    var n = 6, el = document.getElementById("n");
+    var t = setInterval(function () {
+      n -= 1; el.textContent = n;
+      if (n <= 0) { clearInterval(t); location.replace(REPO); }
+    }, 1000);
+  });
+</script>
+</body>
+</html>
