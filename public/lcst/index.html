@@ -42,7 +42,7 @@
     setTimeout(function () { location.replace(REPO); }, ms);
   }
   function onState(e) {
-    if (e.data === 1) leaveSoon(6000);            // playing: 6 s of rickroll, then the repo
+    if (e.data === 1) leaveSoon(10000);           // playing: 10 s of rickroll, then the repo
   }
 
   document.getElementById("go").addEventListener("click", function () {
@@ -62,9 +62,9 @@
       f.id = "player"; f.allow = "autoplay; encrypted-media";
       f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&playsinline=1&controls=0&rel=0&fs=0";
       var old = document.getElementById("player"); old.replaceWith(f); f.style.visibility = "visible";
-      leaveSoon(7000);                             // no player events here, so time it from the tap
+      leaveSoon(11000);                            // no player events here, so time it from the tap
     }
-    setTimeout(function () { location.replace(REPO); }, 10000);   // backstop: the repo opens within 10 s regardless
+    setTimeout(function () { location.replace(REPO); }, 14000);   // backstop: the repo opens within 14 s regardless
   });
 </script>
 </body>
