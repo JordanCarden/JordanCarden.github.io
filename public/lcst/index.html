@@ -2,70 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LCST: code and data</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Arial, sans-serif; }
-  .start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 2; }
-  button { font: 24px Arial, sans-serif; color: #fff; background: #461D7C; border: 0; padding: 22px 30px;
-           width: min(86vw, 420px); }
-  /* the video covers the whole screen in portrait or landscape: 16:9 frame scaled to cover, centred, edges cropped */
-  #player { visibility: hidden; position: fixed; top: 50%; left: 50%; border: 0; background: #000;
-            width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
-            width: max(100vw, 177.78dvh); height: max(100dvh, 56.25vw);
-            transform: translate(-50%, -50%); }
-</style>
+<meta http-equiv="refresh" content="0; url=https://github.com/JordanCarden/LCST">
+<link rel="canonical" href="https://github.com/JordanCarden/LCST">
+<script>location.replace("https://github.com/JordanCarden/LCST");</script>
 </head>
-<body>
-<div class="start" id="start"><button id="go">Tap to open the code on GitHub</button></div>
-<div id="player"></div>
-<script>
-  var REPO = "https://github.com/JordanCarden/LCST";
-  var VID = "dQw4w9WgXcQ";
-  var player = null, ready = false, leaving = false;
-
-  // load the player in the background so the button tap can start it right away
-  var tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady = function () {
-    player = new YT.Player("player", {
-      videoId: VID,
-      playerVars: { playsinline: 1, controls: 0, rel: 0, fs: 0, modestbranding: 1 },
-      events: { onReady: function () { ready = true; }, onStateChange: onState }
-    });
-  };
-
-  function leaveSoon(ms) {
-    if (leaving) return;
-    leaving = true;
-    setTimeout(function () { location.replace(REPO); }, ms);
-  }
-  function onState(e) {
-    if (e.data === 1) leaveSoon(10000);           // playing: 10 s of rickroll, then the repo
-  }
-
-  document.getElementById("go").addEventListener("click", function () {
-    document.getElementById("start").remove();
-    var root = document.documentElement;          // true fullscreen where the browser allows it (Android)
-    var fs = root.requestFullscreen || root.webkitRequestFullscreen;
-    if (fs) { try { fs.call(root); } catch (e) {} }
-    if (ready) {
-      document.getElementById("player").style.visibility = "visible";
-      player.unMute();
-      player.playVideo();                          // started inside the tap, so sound is allowed where the phone permits it
-      setTimeout(function () {                     // if the phone blocked sound, play muted instead of waiting for a 2nd tap
-        if (player.getPlayerState() !== 1) { player.mute(); player.playVideo(); }
-      }, 1200);
-    } else {                                       // player not loaded yet: fall back to a plain embed
-      var f = document.createElement("iframe");
-      f.id = "player"; f.allow = "autoplay; encrypted-media";
-      f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&playsinline=1&controls=0&rel=0&fs=0";
-      var old = document.getElementById("player"); old.replaceWith(f); f.style.visibility = "visible";
-      leaveSoon(11000);                            // no player events here, so time it from the tap
-    }
-    setTimeout(function () { location.replace(REPO); }, 14000);   // backstop: the repo opens within 14 s regardless
-  });
-</script>
-</body>
+<body><a href="https://github.com/JordanCarden/LCST">github.com/JordanCarden/LCST</a></body>
 </html>
